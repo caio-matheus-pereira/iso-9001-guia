@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISO 9001 — Guia Comparativo 2008 vs 2015</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --blue-50: #E6F1FB;
+    --blue-100: #B5D4F4;
+    --blue-200: #85B7EB;
+    --blue-600: #185FA5;
+    --blue-800: #0C447C;
+    --blue-900: #042C53;
+    --teal-50: #E1F5EE;
+    --teal-100: #9FE1CB;
+    --teal-600: #0F6E56;
+    --teal-800: #085041;
+    --gray-50: #F1EFE8;
+    --gray-100: #D3D1C7;
+    --gray-600: #5F5E5A;
+    --gray-800: #444441;
+    --amber-50: #FAEEDA;
+    --amber-200: #EF9F27;
+    --amber-600: #854F0B;
+    --amber-800: #633806;
+    --coral-50: #FAECE7;
+    --coral-200: #F0997B;
+    --coral-800: #4A1B0C;
+    --green-50: #EAF3DE;
+    --green-200: #97C459;
+    --green-800: #27500A;
+    --bg: #F8F7F4;
+    --surface: #FFFFFF;
+    --border: rgba(0,0,0,0.10);
+    --text: #1A1917;
+    --text-2: #5A5855;
+    --text-3: #9A9895;
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container { max-width: 860px; margin: 0 auto; }
+
+  /* HERO */
+  .hero {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 2.5rem 2rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .hero-badges { display: flex; gap: 8px; margin-bottom: 1rem; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.07em;
+    text-transform: uppercase; padding: 4px 11px;
+    border-radius: var(--radius-md);
+  }
+  .badge-08 { background: var(--blue-50); color: var(--blue-800); }
+  .badge-15 { background: var(--teal-50); color: var(--teal-800); }
+  .badge-vs { background: var(--gray-50); color: var(--gray-800); }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; font-weight: 700;
+    line-height: 1.2; margin-bottom: 0.6rem;
+    color: var(--text);
+  }
+
+  .hero p { font-size: 15px; color: var(--text-2); line-height: 1.65; max-width: 560px; }
+
+  .hero-meta { display: flex; gap: 1.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+  .meta-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-3); }
+  .meta-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--blue-600); display: inline-block; }
+
+  /* TABS */
+  .nav-tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin-bottom: 1.75rem;
+  }
+  .tab-btn {
+    font-family: 'Source Sans 3', sans-serif;
+    font-size: 13px; font-weight: 500;
+    padding: 8px 16px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--border);
+    background: var(--surface); color: var(--text-2);
+    cursor: pointer; transition: all 0.15s;
+  }
+  .tab-btn:hover { background: var(--gray-50); color: var(--text); }
+  .tab-btn.active-08 { background: var(--blue-600); color: var(--blue-50); border-color: var(--blue-600); }
+  .tab-btn.active-15 { background: var(--teal-600); color: var(--teal-50); border-color: var(--teal-600); }
+  .tab-btn.active-gray { background: var(--gray-600); color: var(--gray-50); border-color: var(--gray-600); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* LABELS */
+  .slabel {
+    font-size: 11px; font-weight: 600; letter-spacing: 0.10em;
+    text-transform: uppercase; color: var(--text-3);
+    margin-bottom: 1rem; padding-left: 2px;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+  }
+  .card h3 {
+    font-size: 15px; font-weight: 600;
+    margin-bottom: 0.5rem; color: var(--text);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .card p { font-size: 14px; color: var(--text-2); line-height: 1.65; }
+  .card ul { margin: 0.7rem 0 0 1.1rem; display: flex; flex-direction: column; gap: 5px; }
+  .card li { font-size: 14px; color: var(--text-2); line-height: 1.5; }
+
+  .num-badge {
+    font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 5px;
+  }
+  .nb08 { background: var(--blue-50); color: var(--blue-800); }
+  .nb15 { background: var(--teal-50); color: var(--teal-800); }
+
+  /* GRID */
+  .two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem; margin-bottom: 1rem;
+  }
+
+  .principle-card {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--shadow);
+  }
+  .principle-card .pnum {
+    font-size: 22px; font-weight: 700; color: var(--text-3);
+    margin-bottom: 4px; line-height: 1;
+  }
+  .principle-card h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .principle-card p { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+
+  /* PDCA */
+  .pdca-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .pdca-block { border-radius: var(--radius-lg); padding: 1.25rem; border: 0.5px solid; }
+  .pb-p { background: var(--blue-50); border-color: var(--blue-200); }
+  .pb-d { background: var(--green-50); border-color: var(--green-200); }
+  .pb-c { background: var(--amber-50); border-color: var(--amber-200); }
+  .pb-a { background: var(--coral-50); border-color: var(--coral-200); }
+  .pdca-letter { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; line-height: 1; margin-bottom: 4px; }
+  .pb-p .pdca-letter { color: var(--blue-800); }
+  .pb-d .pdca-letter { color: var(--green-800); }
+  .pb-c .pdca-letter { color: var(--amber-800); }
+  .pb-a .pdca-letter { color: var(--coral-800); }
+  .pb-p h3 { font-size: 13px; font-weight: 600; color: var(--blue-600); margin-bottom: 6px; }
+  .pb-d h3 { font-size: 13px; font-weight: 600; color: #3B6D11; margin-bottom: 6px; }
+  .pb-c h3 { font-size: 13px; font-weight: 600; color: var(--amber-600); margin-bottom: 6px; }
+  .pb-a h3 { font-size: 13px; font-weight: 600; color: #993C1D; margin-bottom: 6px; }
+  .pdca-block ul { margin: 0 0 0 1rem; }
+  .pb-p li { font-size: 13px; line-height: 1.5; color: var(--blue-800); }
+  .pb-d li { font-size: 13px; line-height: 1.5; color: var(--green-800); }
+  .pb-c li { font-size: 13px; line-height: 1.5; color: var(--amber-800); }
+  .pb-a li { font-size: 13px; line-height: 1.5; color: var(--coral-800); }
+
+  /* COMPARATIVO */
+  .vs-header { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 0; margin-bottom: 10px; }
+  .vs-header-cell { padding: 8px 1.25rem; font-size: 12px; font-weight: 600; text-align: center; border-radius: var(--radius-md); }
+  .vh08 { background: var(--blue-600); color: var(--blue-50); }
+  .vh15 { background: var(--teal-600); color: var(--teal-50); }
+  .vs-topic { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-3); margin: 1.5rem 0 0.5rem; }
+  .vs-row { display: grid; grid-template-columns: 1fr 40px 1fr; gap: 0; margin-bottom: 10px; align-items: stretch; }
+  .vs-cell { padding: 1rem 1.25rem; border: 0.5px solid var(--border); }
+  .vs-row .vs-cell:first-child { border-radius: var(--radius-lg) 0 0 var(--radius-lg); background: var(--blue-50); }
+  .vs-row .vs-cell:last-child { border-radius: 0 var(--radius-lg) var(--radius-lg) 0; background: var(--teal-50); border-left: none; }
+  .vs-mid { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; color: var(--text-3); background: var(--gray-50); border-top: 0.5px solid var(--border); border-bottom: 0.5px solid var(--border); }
+  .vs-cell h4 { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+  .vs-row .vs-cell:first-child h4 { color: var(--blue-800); }
+  .vs-row .vs-cell:last-child h4 { color: var(--teal-800); }
+  .vs-cell p { font-size: 13px; line-height: 1.55; }
+  .vs-row .vs-cell:first-child p { color: var(--blue-800); opacity: 0.85; }
+  .vs-row .vs-cell:last-child p { color: var(--teal-800); opacity: 0.85; }
+
+  /* SEVEN GRID */
+  .seven-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 1rem; }
+  .seven-card { background: var(--surface); border: 0.5px solid var(--border); border-radius: var(--radius-lg); padding: 1rem; box-shadow: var(--shadow); }
+  .seven-card .snum { font-size: 11px; font-weight: 600; color: var(--text-3); margin-bottom: 4px; }
+  .seven-card h3 { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--teal-600); }
+  .seven-card p { font-size: 12px; color: var(--text-2); line-height: 1.5; }
+
+  /* TIMELINE */
+  .timeline { display: flex; flex-direction: column; }
+  .tl-item { display: flex; gap: 1rem; }
+  .tl-left { display: flex; flex-direction: column; align-items: center; min-width: 32px; }
+  .tl-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; background: var(--teal-600); }
+  .tl-line { width: 1px; flex: 1; background: var(--border); margin: 4px 0; min-height: 16px; }
+  .tl-body { padding-bottom: 1.1rem; flex: 1; }
+  .tl-body h3 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .tl-body p { font-size: 13px; color: var(--text-2); line-height: 1.55; }
+
+  /* INFO NOTES */
+  .info-note {
+    margin-top: 1.75rem; padding: 1rem 1.25rem;
+    border-radius: var(--radius-lg); border: 0.5px solid;
+    font-size: 13px; line-height: 1.65;
+  }
+  .note-blue { background: var(--blue-50); border-color: var(--blue-200); color: var(--blue-800); }
+  .note-teal { background: var(--teal-50); border-color: var(--teal-100); color: var(--teal-800); }
+
+  /* FOOTER */
+  footer {
+    margin-top: 3rem; padding-top: 1.5rem;
+    border-top: 0.5px solid var(--border);
+    text-align: center; font-size: 12px; color: var(--text-3);
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 1.5rem; }
+    .hero h1 { font-size: 24px; }
+    .pdca-grid { grid-template-columns: 1fr; }
+    .vs-row, .vs-header { grid-template-columns: 1fr; }
+    .vs-mid { display: none; }
+    .vs-row .vs-cell:first-child { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+    .vs-row .vs-cell:last-child { border-radius: 0 0 var(--radius-lg) var(--radius-lg); border-left: 0.5px solid var(--border); border-top: none; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <div class="hero-badges">
+      <span class="badge badge-08">ISO 9001:2008</span>
+      <span class="badge badge-vs">vs</span>
+      <span class="badge badge-15">ISO 9001:2015</span>
+    </div>
+    <h1>Guia Comparativo de<br>Gestão da Qualidade</h1>
+    <p>Conheça as duas versões da norma — seus princípios, requisitos e as diferenças que importam para o seu desenvolvimento profissional.</p>
+    <div class="hero-meta">
+      <span class="meta-item"><span class="meta-dot"></span>ISO 9001:2008 — base histórica</span>
+      <span class="meta-item"><span class="meta-dot"></span>ISO 9001:2015 — versão vigente</span>
+      <span class="meta-item"><span class="meta-dot"></span>Baseadas no ciclo PDCA</span>
+    </div>
+  </div>
+
+  <nav class="nav-tabs">
+    <button class="tab-btn active-08" onclick="showTab('t08',this,'active-08')">ISO 9001:2008</button>
+    <button class="tab-btn" onclick="showTab('t15',this,'active-15')">ISO 9001:2015</button>
+    <button class="tab-btn" onclick="showTab('tvs',this,'active-gray')">Comparativo</button>
+    <button class="tab-btn" onclick="showTab('tpdca',this,'active-gray')">Ciclo PDCA</button>
+    <button class="tab-btn" onclick="showTab('timp',this,'active-gray')">Implementação</button>
+  </nav>
+
+  <!-- ABA 2008 -->
+  <div id="t08" class="panel active">
+    <p class="slabel">Versão 2008 — base histórica e conceitual</p>
+    <div class="card">
+      <h3>O que é a ISO 9001:2008</h3>
+      <p>Revisão menor da versão 2000, sem novos requisitos — apenas esclarecimentos de linguagem. Adotada por mais de 1 milhão de organizações em 170 países. Foi formalmente cancelada em setembro de 2018, mas permanece referência conceitual sólida para entender a versão atual.</p>
+    </div>
+    <p class="slabel" style="margin-top:1.25rem;">8 princípios da gestão da qualidade</p>
+    <div class="two-col">
+      <div class="principle-card"><div class="pnum">1</div><h3>Foco no cliente</h3><p>Entender necessidades atuais e futuras, atender requisitos e superar expectativas.</p></div>
+      <div class="principle-card"><div class="pnum">2</div><h3>Liderança</h3><p>Alta direção cria unidade de propósito e engaja pessoas nos objetivos.</p></div>
+      <div class="principle-card"><div class="pnum">3</div><h3>Envolvimento de pessoas</h3><p>Pessoas em todos os níveis são a essência; seu envolvimento maximiza valor.</p></div>
+      <div class="principle-card"><div class="pnum">4</div><h3>Abordagem de processo</h3><p>Gerenciar atividades como processos leva a resultados mais eficientes e consistentes.</p></div>
+      <div class="principle-card"><div class="pnum">5</div><h3>Abordagem sistêmica</h3><p>Processos inter-relacionados gerenciados como sistema aumentam eficácia global.</p></div>
+      <div class="principle-card"><div class="pnum">6</div><h3>Melhoria contínua</h3><p>Objetivo permanente de melhoria sustentado pelo ciclo PDCA em todos os processos.</p></div>
+      <div class="principle-card"><div class="pnum">7</div><h3>Decisão baseada em fatos</h3><p>Análise de dados concretos reduz dependência de suposições e intuição.</p></div>
+      <div class="principle-card"><div class="pnum">8</div><h3>Relações com fornecedores</h3><p>Parceria mutuamente benéfica amplia capacidade de criar valor para o cliente.</p></div>
+    </div>
+    <p class="slabel" style="margin-top:1.25rem;">Cláusulas normativas (seções 4–8)</p>
+    <div class="card"><h3><span class="num-badge nb08">Seção 4</span> Sistema de Gestão da Qualidade</h3><p>Requisitos gerais e de documentação: manual da qualidade, controle de documentos e de registros.</p></div>
+    <div class="card"><h3><span class="num-badge nb08">Seção 5</span> Responsabilidade da Direção</h3><p>Política e objetivos da qualidade, representante da direção designado e revisão pela direção.</p></div>
+    <div class="card"><h3><span class="num-badge nb08">Seção 6</span> Gestão de Recursos</h3><p>Recursos humanos competentes, infraestrutura e ambiente de trabalho adequados à qualidade.</p></div>
+    <div class="card"><h3><span class="num-badge nb08">Seção 7</span> Realização do Produto</h3><p>Planejamento, requisitos do cliente, projeto, compras, produção e controle de equipamentos de medição.</p></div>
+    <div class="card"><h3><span class="num-badge nb08">Seção 8</span> Medição, Análise e Melhoria</h3><p>Auditorias internas, controle de produto não conforme, ações corretivas e preventivas.</p></div>
+  </div>
+
+  <!-- ABA 2015 -->
+  <div id="t15" class="panel">
+    <p class="slabel">Versão 2015 — versão atual em vigor</p>
+    <div class="card">
+      <h3>O que mudou estruturalmente</h3>
+      <p>A 2015 adotou a Estrutura de Alto Nível (HLS/Anexo SL), comum a todas as normas ISO de gestão. Isso facilita a integração com ISO 14001 (ambiental), ISO 45001 (segurança) e outras. A lógica conceitual é a mesma — a reorganização tornou o sistema mais orientado a resultados e riscos.</p>
+    </div>
+    <p class="slabel" style="margin-top:1.25rem;">7 princípios da gestão da qualidade (2015)</p>
+    <div class="seven-grid">
+      <div class="seven-card"><div class="snum">Princípio 1</div><h3>Foco no cliente</h3><p>Mantido e reforçado — base de toda a norma.</p></div>
+      <div class="seven-card"><div class="snum">Princípio 2</div><h3>Liderança</h3><p>Alta direção assume responsabilidade direta pelo SGQ.</p></div>
+      <div class="seven-card"><div class="snum">Princípio 3</div><h3>Engajamento de pessoas</h3><p>Renomeado — foco em competência e conscientização.</p></div>
+      <div class="seven-card"><div class="snum">Princípio 4</div><h3>Abordagem de processo</h3><p>Mantido como central na estrutura da norma.</p></div>
+      <div class="seven-card"><div class="snum">Princípio 5</div><h3>Melhoria</h3><p>Abordagem sistêmica incorporada aqui; princípios fundidos.</p></div>
+      <div class="seven-card"><div class="snum">Princípio 6</div><h3>Decisão baseada em evidências</h3><p>Linguagem atualizada: "evidências" em vez de "fatos".</p></div>
+      <div class="seven-card"><div class="snum">Princípio 7</div><h3>Gestão de relacionamentos</h3><p>Expandido: inclui todas as partes interessadas, não só fornecedores.</p></div>
+    </div>
+    <p class="slabel" style="margin-top:1.25rem;">Nova estrutura de 10 seções (HLS)</p>
+    <div class="card"><h3><span class="num-badge nb15">Seções 1–3</span> Escopo, referências e termos</h3><p>Base normativa e vocabulário compartilhado com outras normas ISO de gestão.</p></div>
+    <div class="card"><h3><span class="num-badge nb15">Seção 4</span> Contexto da organização</h3><p>Novo requisito: analisar fatores internos e externos que afetam o SGQ e identificar partes interessadas relevantes.</p></div>
+    <div class="card"><h3><span class="num-badge nb15">Seção 5</span> Liderança</h3><p>Alta direção demonstra liderança diretamente — sem representante formal obrigatório como cargo.</p></div>
+    <div class="card"><h3><span class="num-badge nb15">Seção 6</span> Planejamento</h3><p>Novo: pensamento baseado em risco. Riscos e oportunidades devem ser identificados e tratados formalmente.</p></div>
+    <div class="card"><h3><span class="num-badge nb15">Seção 7</span> Apoio</h3><p>Recursos, competência, conscientização, comunicação e informação documentada (substitui "documentos e registros").</p></div>
+    <div class="card"><h3><span class="num-badge nb15">Seção 8</span> Operação</h3><p>Equivale à Seção 7 da versão 2008 — realização do produto/serviço com controles operacionais.</p></div>
+    <div class="card"><h3><span class="num-badge nb15">Seção 9</span> Avaliação de desempenho</h3><p>Monitoramento, medição, análise, avaliação, auditoria interna e revisão pela direção.</p></div>
+    <div class="card"><h3><span class="num-badge nb15">Seção 10</span> Melhoria</h3><p>Não conformidade, ação corretiva e melhoria contínua. Ação preventiva incorporada ao pensamento baseado em risco.</p></div>
+  </div>
+
+  <!-- ABA COMPARATIVO -->
+  <div id="tvs" class="panel">
+    <p class="slabel">Diferenças lado a lado</p>
+    <div class="vs-header">
+      <div class="vs-header-cell vh08">ISO 9001:2008</div>
+      <div></div>
+      <div class="vs-header-cell vh15">ISO 9001:2015</div>
+    </div>
+
+    <p class="vs-topic">Estrutura</p>
+    <div class="vs-row">
+      <div class="vs-cell"><h4>8 seções próprias</h4><p>Estrutura exclusiva da ISO 9001, não alinhada com outras normas ISO.</p></div>
+      <div class="vs-mid">vs</div>
+      <div class="vs-cell"><h4>10 seções (HLS)</h4><p>Estrutura de Alto Nível compartilhada com ISO 14001, 45001 e outras — facilita integração.</p></div>
+    </div>
+
+    <p class="vs-topic">Gestão de risco</p>
+    <div class="vs-row">
+      <div class="vs-cell"><h4>Implícita em ações preventivas</h4><p>A norma exigia ações preventivas, mas sem metodologia formal de risco.</p></div>
+      <div class="vs-mid">vs</div>
+      <div class="vs-cell"><h4>Pensamento baseado em risco</h4><p>Requisito explícito: identificar riscos e oportunidades e planejar ações para tratá-los.</p></div>
+    </div>
+
+    <p class="vs-topic">Contexto e partes interessadas</p>
+    <div class="vs-row">
+      <div class="vs-cell"><h4>Não exigido</h4><p>Foco restrito ao cliente e aos requisitos do produto.</p></div>
+      <div class="vs-mid">vs</div>
+      <div class="vs-cell"><h4>Requisito obrigatório</h4><p>Organização deve analisar seu contexto e identificar partes interessadas relevantes.</p></div>
+    </div>
+
+    <p class="vs-topic">Documentação</p>
+    <div class="vs-row">
+      <div class="vs-cell"><h4>Manual obrigatório</h4><p>6 procedimentos documentados obrigatórios. Distinção entre "documentos" e "registros".</p></div>
+      <div class="vs-mid">vs</div>
+      <div class="vs-cell"><h4>Manual não obrigatório</h4><p>Flexibilidade na extensão da documentação. Unifica em "informação documentada".</p></div>
+    </div>
+
+    <p class="vs-topic">Liderança</p>
+    <div class="vs-row">
+      <div class="vs-cell"><h4>Representante formal obrigatório</h4><p>Cargo designado para ser a interface com o SGQ.</p></div>
+      <div class="vs-mid">vs</div>
+      <div class="vs-cell"><h4>Alta direção diretamente responsável</h4><p>Sem cargo formal obrigatório — a direção assume o SGQ como parte da gestão do negócio.</p></div>
+    </div>
+
+    <p class="vs-topic">Princípios</p>
+    <div class="vs-row">
+      <div class="vs-cell"><h4>8 princípios</h4><p>Inclui "abordagem sistêmica" como princípio separado da melhoria contínua.</p></div>
+      <div class="vs-mid">vs</div>
+      <div class="vs-cell"><h4>7 princípios</h4><p>"Abordagem sistêmica" incorporada ao princípio de melhoria. "Fornecedores" expandido para "partes interessadas".</p></div>
+    </div>
+
+    <div class="info-note note-blue" style="margin-top:2rem;">
+      <strong>Para processos seletivos:</strong> dominar a lógica da 2015 é o ideal — mas quem conhece a 2008 demonstra base sólida. O que diferencia o candidato é entender o <em>porquê</em> das mudanças, não só o que mudou.
+    </div>
+  </div>
+
+  <!-- ABA PDCA -->
+  <div id="tpdca" class="panel">
+    <p class="slabel">Ciclo PDCA — base comum às duas versões</p>
+    <div class="pdca-grid">
+      <div class="pdca-block pb-p">
+        <div class="pdca-letter">P</div>
+        <h3>Plan — Planejar</h3>
+        <ul>
+          <li>Definir objetivos e metas</li>
+          <li>Mapear processos</li>
+          <li>Identificar riscos (2015)</li>
+          <li>Analisar contexto (2015)</li>
+        </ul>
+      </div>
+      <div class="pdca-block pb-d">
+        <div class="pdca-letter">D</div>
+        <h3>Do — Executar</h3>
+        <ul>
+          <li>Implementar o planejado</li>
+          <li>Treinar equipes</li>
+          <li>Controlar processos</li>
+          <li>Gerar informação documentada</li>
+        </ul>
+      </div>
+      <div class="pdca-block pb-c">
+        <div class="pdca-letter">C</div>
+        <h3>Check — Verificar</h3>
+        <ul>
+          <li>Auditorias internas</li>
+          <li>Indicadores de desempenho</li>
+          <li>Satisfação do cliente</li>
+          <li>Revisão pela direção</li>
+        </ul>
+      </div>
+      <div class="pdca-block pb-a">
+        <div class="pdca-letter">A</div>
+        <h3>Act — Agir</h3>
+        <ul>
+          <li>Ações corretivas</li>
+          <li>Tratamento de não conformidades</li>
+          <li>Melhoria contínua</li>
+          <li>Nova rodada do ciclo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Como as seções se encaixam no PDCA</h3>
+      <p>Na versão 2008: Seções 5–6 = Planejar; Seção 7 = Executar; Seção 8 = Verificar e Agir. Na versão 2015: Seções 4–6 = Planejar; Seções 7–8 = Executar; Seção 9 = Verificar; Seção 10 = Agir. O ciclo é o mesmo — apenas com maior granularidade e ênfase explícita em risco.</p>
+    </div>
+  </div>
+
+  <!-- ABA IMPLEMENTAÇÃO -->
+  <div id="timp" class="panel">
+    <p class="slabel">Etapas de implementação — aplicáveis às duas versões</p>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><h3>1. Diagnóstico inicial (gap analysis)</h3><p>Comparar a situação atual com os requisitos da norma vigente. Identificar lacunas em documentação, processos e cultura organizacional.</p></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><h3>2. Comprometimento da alta direção</h3><p>Definir política da qualidade, alocar recursos e, na 2015, assumir liderança direta sem representante formal obrigatório.</p></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><h3>3. Análise de contexto e partes interessadas</h3><p>Exclusivo da 2015: mapear fatores internos/externos e identificar quais partes interessadas têm requisitos relevantes para o SGQ.</p></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><h3>4. Gestão de riscos e oportunidades</h3><p>Na 2015, identificar e tratar riscos formalmente. Na 2008, isso era tratado indiretamente pelas ações preventivas.</p></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><h3>5. Mapeamento e documentação de processos</h3><p>Elaborar a informação documentada necessária. Na 2008: manual + 6 procedimentos obrigatórios. Na 2015: flexível, sem lista prescritiva.</p></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><h3>6. Treinamento e implementação</h3><p>Capacitar colaboradores, implementar processos e gerar evidências de conformidade com os requisitos da norma.</p></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div><div class="tl-body"><h3>7. Auditorias internas e revisão pela direção</h3><p>Verificar conformidade antes da auditoria de certificação e realizar revisão formal dos resultados do SGQ pela liderança.</p></div></div>
+      <div class="tl-item"><div class="tl-left"><div class="tl-dot"></div></div><div class="tl-body"><h3>8. Auditoria de certificação (organismo externo)</h3><p>Organismo acreditado (Bureau Veritas, DNV, Lloyd's, TÜV) realiza auditoria de terceira parte. Certificado válido por 3 anos com auditorias de manutenção anuais.</p></div></div>
+    </div>
+    <div class="info-note note-blue" style="margin-top:1.75rem;">
+      <strong>Dica para processos seletivos:</strong> cite que conhece o PDCA aplicado ao SGQ, os conceitos de não conformidade, auditoria interna e melhoria contínua — e que compreende a evolução para gestão baseada em risco. Isso diferencia o candidato técnico do candidato que só memorizou o número da norma.
+    </div>
+  </div>
+
+  <footer>
+    Guia educacional · ISO 9001:2008 e ISO 9001:2015 · Conteúdo elaborado para fins de estudo
+  </footer>
+
+</div>
+
+<script>
+function showTab(id, btn, activeClass) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active-08', 'active-15', 'active-gray');
+  });
+  document.getElementById(id).classList.add('active');
+  btn.classList.add(activeClass);
+}
+</script>
+</body>
+</html>
